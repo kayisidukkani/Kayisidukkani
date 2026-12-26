@@ -556,3 +556,47 @@
           <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
         </div>
       </d
+      <!-- Peeling -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Doğal Arındırıcı</span>
+          <img src="gorseller/kayisi-peeling.jpg" alt="Kayısı Çekirdeği Peeling">
+        </div>
+        <div class="card-body">
+          <h3>Kayısı Çekirdeği Peeling</h3>
+          <p>Öğütülmüş kayısı çekirdeği tanecikleri içeren yüz ve vücut arındırıcı (150 ml).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="iletisim">
+    <p><strong>KAYISI DÜKKANI</strong> • kayisidukkani.com.tr</p>
+    <p style="margin-top:6px;">Marka tescil sürecimiz devam etmektedir. Ön talep ve iş birlikleri için bize aşağıdaki e-posta adresinden ulaşabilirsiniz:</p>
+    <p style="margin-top:12px;">
+      <a href="mailto:kayisidukkani.tr@gmail.com" style="color: #C5A059; font-weight: 600; text-decoration: none; border-bottom: 1px solid #C5A059; padding-bottom: 2px;">
+        kayisidukkani.tr@gmail.com
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.card[data-product]').forEach(card => {
+      const productName = card.getAttribute('data-product');
+      const buttons = card.querySelectorAll('.weight-btn');
+      const requestBtn = card.querySelector('.request-btn');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const size = btn.getAttribute('data-size');
+          requestBtn.textContent = productName + ' (' + size + ') İçin Ön Talep Bırak';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
