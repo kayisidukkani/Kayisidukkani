@@ -555,7 +555,7 @@
           <p>Kayısı çekirdeği yağı ve doğal özlerle el yapımı geleneksel sabun (100 g).</p>
           <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
         </div>
-      </d
+      </div>
       <!-- Peeling -->
       <div class="card">
         <div class="card-img">
@@ -582,10 +582,30 @@
   </footer>
 
   <script>
+    const emailAddress = "kayisidukkani.tr@gmail.com";
+
+    // Tüm ön talep butonlarını otomatik e-postaya bağlama
+    function updateMailLink(btn, productName) {
+      const subject = encodeURIComponent("Ön Talep: " + productName);
+      const body = encodeURIComponent(
+        "Merhaba Kayısı Dükkanı,\n\n" +
+        productName + " ürünü hakkında ön talep bırakmak ve satışa çıktığında bilgi almak istiyorum.\n\n" +
+        "Ad Soyad:\nTelefon / İletişim:"
+      );
+      btn.setAttribute("href", `mailto:${emailAddress}?subject=${subject}&body=${body}`);
+    }
+
+    // 1. Gramaj seçmeli kartlar
     document.querySelectorAll('.card[data-product]').forEach(card => {
       const productName = card.getAttribute('data-product');
       const buttons = card.querySelectorAll('.weight-btn');
       const requestBtn = card.querySelector('.request-btn');
+
+      // İlk açılışta seçili olan gramaj için e-posta linkini ayarla
+      const activeBtn = card.querySelector('.weight-btn.active');
+      if (activeBtn && requestBtn) {
+        updateMailLink(requestBtn, `${productName} (${activeBtn.getAttribute('data-size')})`);
+      }
 
       buttons.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -593,8 +613,17 @@
           btn.classList.add('active');
           const size = btn.getAttribute('data-size');
           requestBtn.textContent = productName + ' (' + size + ') İçin Ön Talep Bırak';
+          updateMailLink(requestBtn, `${productName} (${size})`);
         });
       });
+    });
+
+    // 2. Sabit (gramaj seçmesiz) diğer tüm kartların butonları
+    document.querySelectorAll('.card:not([data-product]) .btn-outline').forEach(btn => {
+      const titleEl = btn.closest('.card').querySelector('h3');
+      if (titleEl) {
+        updateMailLink(btn, titleEl.textContent.trim());
+      }
     });
   </script>
 
