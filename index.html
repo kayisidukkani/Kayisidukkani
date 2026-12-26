@@ -1,525 +1,558 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kayısı Dükkanı | Malatya'nın Doğal Lezzeti</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-green: #143628;   /* Logo koyu yeşili */
-            --accent-orange: #e67e22;   /* Kayısı turuncusu */
-            --accent-gold: #c89b3c;     /* Altın/Hardal detaylar */
-            --bg-cream: #fdfbf7;        /* Doğal krem arka plan */
-            --text-dark: #2c2c2c;
-            --text-light: #666666;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--primary-green);
-        }
-
-        /* --- Header / Navigasyon --- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            z-index: 1000;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .brand-logo img {
-            height: 48px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .brand-logo span {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            letter-spacing: 0.5px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--primary-green);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--accent-orange);
-        }
-
-        .btn-nav {
-            background-color: var(--primary-green);
-            color: #fff !important;
-            padding: 10px 22px;
-            border-radius: 30px;
-            transition: background-color 0.3s ease;
-        }
-
-        .btn-nav:hover {
-            background-color: var(--accent-orange);
-        }
-
-        /* --- Tam Ekran Hero Bölümü --- */
-        .hero {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            min-height: 600px;
-            background: url('gorsel.jpg') center/cover no-repeat;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            text-align: center;
-            padding-bottom: 70px;
-        }
-
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(20, 54, 40, 0.85) 0%, rgba(20, 54, 40, 0.2) 50%, rgba(0, 0, 0, 0.1) 100%);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            padding: 0 20px;
-            color: #ffffff;
-        }
-
-        .hero-content h1 {
-            color: #ffffff;
-            font-size: clamp(2.2rem, 5vw, 3.8rem);
-            margin-bottom: 15px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-        }
-
-        .hero-content p {
-            font-size: 1.15rem;
-            margin-bottom: 30px;
-            font-weight: 300;
-            text-shadow: 0 1px 6px rgba(0,0,0,0.5);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background-color: var(--accent-orange);
-            color: #fff;
-            padding: 14px 32px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-block;
-            transition: transform 0.2s, background-color 0.3s;
-            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
-        }
-
-        .btn-primary:hover {
-            background-color: #d35400;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(5px);
-            border: 2px solid #fff;
-            color: #fff;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .btn-secondary:hover {
-            background-color: #fff;
-            color: var(--primary-green);
-        }
-
-        /* --- Ürünler Bölümü --- */
-        .section {
-            padding: 90px 5%;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 30px;
-        }
-
-        .product-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            text-align: center;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-            border: 1px solid #f0ebe1;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(20, 54, 40, 0.12);
-        }
-
-        .product-img-wrap {
-            width: 100%;
-            height: 220px;
-            overflow: hidden;
-            background-color: #f4f1ea;
-        }
-
-        .product-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .product-card:hover .product-img-wrap img {
-            transform: scale(1.06);
-        }
-
-        .product-info {
-            padding: 24px 20px 28px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .badge {
-            display: inline-block;
-            align-self: center;
-            background-color: #fdf2e9;
-            color: var(--accent-orange);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-        }
-
-        .product-card h3 {
-            font-size: 1.35rem;
-            margin-bottom: 10px;
-        }
-
-        .product-card p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .weight-tag {
-            display: block;
-            font-weight: 600;
-            color: var(--primary-green);
-            margin-bottom: 15px;
-        }
-
-        /* --- Avantajlar Bandı --- */
-        .features {
-            background-color: var(--primary-green);
-            color: #fff;
-            padding: 70px 5%;
-        }
-
-        .features-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            text-align: center;
-        }
-
-        .feature-item h3 {
-            color: var(--accent-gold);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .feature-item p {
-            font-size: 0.95rem;
-            color: #e0e0e0;
-        }
-
-        /* --- Toptan / İletişim --- */
-        .wholesale-banner {
-            background: #fff;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            border-left: 6px solid var(--accent-orange);
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            align-items: center;
-        }
-
-        .wholesale-img {
-            width: 100%;
-            height: 100%;
-            min-height: 280px;
-        }
-
-        .wholesale-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .wholesale-content {
-            padding: 45px 50px;
-            text-align: left;
-        }
-
-        .wholesale-content h2 {
-            margin-bottom: 15px;
-        }
-
-        .wholesale-content p {
-            color: var(--text-light);
-            margin-bottom: 25px;
-        }
-
-        /* --- Footer --- */
-        footer {
-            background-color: #0e261c;
-            color: #c7d1cc;
-            text-align: center;
-            padding: 40px 5%;
-            font-size: 0.9rem;
-        }
-
-        footer p {
-            margin-bottom: 8px;
-        }
-
-        /* Mobil Uyum */
-        @media (max-width: 768px) {
-            nav ul {
-                display: none;
-            }
-            .hero {
-                padding-bottom: 40px;
-            }
-            .wholesale-banner {
-                grid-template-columns: 1fr;
-                border-left: none;
-                border-top: 6px solid var(--accent-orange);
-            }
-            .wholesale-content {
-                padding: 30px 24px;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayısı Dükkanı | Malatya'nın En Seçkin Kayısı Dünyası</title>
+  <meta name="description" content="Malatya gün kurusu kayısı, sarı kayısı, ek gıda, gurme lezzetler, kolonya ve doğal bakım ürünleri. Marka tescil sürecimizle çok yakında sizlerle." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #0B3B2E;
+      --emerald-dark: #06241C;
+      --cream: #FAF7F2;
+      --gold: #C5A059;
+      --gold-light: #D4B675;
+      --text: #2A2A2A;
+      --card-bg: #FFFFFF;
+      --border: #E8DFCE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background-color: var(--emerald);
+      color: var(--cream);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-container img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold); }
+    .hero {
+      padding: 80px 6%;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: var(--cream);
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero span.badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin-bottom: 16px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: #E6E0D6;
+      font-size: 1.05rem;
+    }
+    .btn-gold {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--emerald);
+      padding: 14px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+    }
+    .btn-gold:hover { background-color: var(--gold-light); }
+    .section {
+      padding: 60px 6% 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--emerald);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #666;
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(11, 59, 46, 0.08);
+    }
+    .card-img {
+      height: 240px;
+      background: #F1ECE2;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--emerald);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+    }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--emerald);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .card-body p {
+      font-size: 0.88rem;
+      color: #555;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .size-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .weights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .weight-btn {
+      border: 1px solid #D5C8B0;
+      background: var(--cream);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .weight-btn:hover { border-color: var(--gold); }
+    .weight-btn.active {
+      background: var(--emerald);
+      color: var(--gold);
+      border-color: var(--emerald);
+    }
+    .btn-outline {
+      display: block;
+      text-align: center;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--emerald);
+      color: var(--cream);
+    }
+    footer {
+      background: var(--emerald);
+      color: #D8D1C5;
+      text-align: center;
+      padding: 36px 6%;
+      font-size: 0.85rem;
+      margin-top: 60px;
+      border-top: 2px solid var(--gold);
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hero { padding: 56px 4%; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Üst Menü -->
-    <header>
-        <a href="#" class="brand-logo">
-            <img src="banner.jpg" alt="Kayısı Dükkanı Logo">
-            <span>Kayısı Dükkanı</span>
-        </a>
-        <nav>
-            <ul>
-                <li><a href="#urunler">Ürünlerimiz</a></li>
-                <li><a href="#neden-biz">Neden Biz?</a></li>
-                <li><a href="#toptan">Toptan & İhracat</a></li>
-                <li><a href="#iletisim" class="btn-nav">Sipariş Ver</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header>
+    <div class="logo-container">
+      <img src="gorseller/logo.jpg" alt="Kayısı Dükkanı Logo" onerror="this.style.display='none'">
+      <div class="logo-text">KAYISI DÜKKANI</div>
+    </div>
+    <nav>
+      <a href="#klasik">Klasik Kayısı</a>
+      <a href="#recel">Reçel & Sos</a>
+      <a href="#gurme">Gurme & Atıştırmalık</a>
+      <a href="#ekgida">Bebek Ek Gıda</a>
+      <a href="#kozmetik">Kozmetik & Bakım</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
 
-    <!-- Tam Sayfa Hero Görsel Alanı -->
-    <section class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>Malatya'dan Sofranıza Doğal Gün Kurusu</h1>
-            <p>Akçadağ - Hartut bahçelerinden özenle toplanan, katkısız ve güneşle kurutulan No. 1 Jumbo kayısı çeşitlerimiz.</p>
-            <div class="hero-buttons">
-                <a href="#urunler" class="btn-primary">Ürünleri İncele</a>
-                <a href="#toptan" class="btn-secondary">Toptan Teklif Al</a>
-            </div>
+  <section class="hero">
+    <span class="badge">Marka Tescil Sürecinde • Çok Yakında</span>
+    <h1>Malatya’nın En Seçkin Kayısı Dünyası</h1>
+    <p>Doğal gün kurusundan bebek ek gıdalarına, şekersiz gurme ezmelerden özel hediyelik kutulara ve doğal kozmetiğe kadar Malatya'nın en seçkin lezzetleri çok yakında sizlerle.</p>
+    <a href="#iletisim" class="btn-gold">Lansman Haberi Al</a>
+  </section>
+
+  <!-- 1. KLASİK KAYISI PAKETLERİ -->
+  <section class="section" id="klasik">
+    <h2 class="section-title">Klasik Malatya Kayısı Paketleri</h2>
+    <p class="section-sub">Tadım boydan 5 kg'lık aile ve toptan kolilere kadar dilediğiniz boyu seçebilirsiniz.</p>
+    <div class="grid">
+      <!-- Gün Kurusu -->
+      <div class="card" data-product="Doğal Gün Kurusu Kayısı">
+        <div class="card-img">
+          <span class="tag">Çok Yakında</span>
+          <img src="gorseller/gun-kurusu.jpg" alt="Doğal Gün Kurusu Kayısı">
         </div>
-    </section>
-
-    <!-- Ürünler Bölümü -->
-    <section id="urunler" class="section">
-        <div class="section-title">
-            <h2>Öne Çıkan Ürünlerimiz</h2>
-            <p>Farklı gramaj ve şık ambalaj seçenekleriyle hem günlük tüketim hem de hediyelik için ideal.</p>
+        <div class="card-body">
+          <h3>Doğal Gün Kurusu Kayısı</h3>
+          <p>Güneşte doğal olarak kurutulmuş, katkısız ve yumuşak dokulu Malatya gün kurusu.</p>
+          <div class="size-label">Gramaj Seçiniz:</div>
+          <div class="weights">
+            <button type="button" class="weight-btn" data-size="100 g">100 g</button>
+            <button type="button" class="weight-btn" data-size="250 g">250 g</button>
+            <button type="button" class="weight-btn active" data-size="500 g">500 g</button>
+            <button type="button" class="weight-btn" data-size="1 kg">1 kg</button>
+            <button type="button" class="weight-btn" data-size="5 kg">5 kg</button>
+          </div>
+          <a href="#iletisim" class="btn-outline request-btn">Gün Kurusu (500 g) İçin Ön Talep Bırak</a>
         </div>
+      </div>
 
-        <div class="product-grid">
-            <!-- Ürün Kartı 1 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="gunkurusu.jpg" alt="500g Doğal Gün Kurusu Kayısı">
-                </div>
-                <div class="product-info">
-                    <span class="badge">En Çok Tercih Edilen</span>
-                    <h3>Doğal Gün Kurusu Kayısı</h3>
-                    <p>Güneşte tamamen doğal yollarla kurutulmuş, yumuşacık ve yüksek aromalı Malatya kayısısı.</p>
-                    <span class="weight-tag">500g Kilitli Paket</span>
-                    <a href="#iletisim" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Sipariş Ver</a>
-                </div>
-            </div>
-
-            <!-- Ürün Kartı 2 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="sari-kayisi.jpg" alt="250g Sarı Kayısı">
-                </div>
-                <div class="product-info">
-                    <span class="badge">Özel Seri</span>
-                    <h3>Sarı Kayısı</h3>
-                    <p>Geleneksel yöntemlerle hazırlanmış, rengi ve kıvamıyla sofralara lezzet katan sarı kayısı.</p>
-                    <span class="weight-tag">250g Kilitli Paket</span>
-                    <a href="#iletisim" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Sipariş Ver</a>
-                </div>
-            </div>
-
-            <!-- Ürün Kartı 3 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="jumbo-kutu.jpg" alt="Özel Kutu Jumbo Kayısı">
-                </div>
-                <div class="product-info">
-                    <span class="badge">Hediyelik</span>
-                    <h3>Özel Kutu Jumbo Kayısı</h3>
-                    <p>Özenle seçilmiş en iri kalibre gün kurusu kayısılar, şık koyu yeşil hediyelik kutusunda.</p>
-                    <span class="weight-tag">Özel Tasarım Kutu</span>
-                    <a href="#iletisim" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Sipariş Ver</a>
-                </div>
-            </div>
-
-            <!-- Ürün Kartı 4 -->
-            <div class="product-card">
-                <div class="product-img-wrap">
-                    <img src="atistirmalik.jpg" alt="100g Atıştırmalık Kayısı">
-                </div>
-                <div class="product-info">
-                    <span class="badge">Pratik</span>
-                    <h3>Atıştırmalık Kayısı</h3>
-                    <p>Çantanızda, ofiste veya okulda sağlıklı ve enerjik bir ara öğün için ideal porsiyon.</p>
-                    <span class="weight-tag">100g Kilitli Paket</span>
-                    <a href="#iletisim" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Sipariş Ver</a>
-                </div>
-            </div>
+      <!-- Sarı Kayısı -->
+      <div class="card" data-product="Sarı (İstimli) Kayısı">
+        <div class="card-img">
+          <span class="tag">Çok Yakında</span>
+          <img src="gorseller/sari-kayisi.jpg" alt="Sarı İstimli Malatya Kayısısı">
         </div>
-    </section>
-
-    <!-- Neden Biz Bölümü -->
-    <section id="neden-biz" class="features">
-        <div class="features-grid">
-            <div class="feature-item">
-                <h3>%100 Malatya Menşei</h3>
-                <p>Tüm ürünlerimiz doğrudan Akçadağ - Hartut bölgesindeki bahçelerden taze olarak tedarik edilir.</p>
-            </div>
-            <div class="feature-item">
-                <h3>2026 Yeni Mahsul</h3>
-                <p>En yeni sezonun No. 1 Jumbo kalibre, etli ve doğal şekerli kayısılarını sunuyoruz.</p>
-            </div>
-            <div class="feature-item">
-                <h3>Hijyenik Ambalaj</h3>
-                <p>Kilitli doypack paketler ve sağlam koliler ile tazeliğini ilk günkü gibi korur.</p>
-            </div>
+        <div class="card-body">
+          <h3>Sarı (İstimli) Malatya Kayısısı</h3>
+          <p>İri taneli, parlak rengi ve dengeli aromasıyla klasik Malatya sarı kayısısı.</p>
+          <div class="size-label">Gramaj Seçiniz:</div>
+          <div class="weights">
+            <button type="button" class="weight-btn" data-size="100 g">100 g</button>
+            <button type="button" class="weight-btn" data-size="250 g">250 g</button>
+            <button type="button" class="weight-btn active" data-size="500 g">500 g</button>
+            <button type="button" class="weight-btn" data-size="1 kg">1 kg</button>
+            <button type="button" class="weight-btn" data-size="5 kg">5 kg</button>
+          </div>
+          <a href="#iletisim" class="btn-outline request-btn">Sarı Kayısı (500 g) İçin Ön Talep Bırak</a>
         </div>
-    </section>
+      </div>
 
-    <!-- Toptan & İhracat Bölümü -->
-    <section id="toptan" class="section">
-        <div class="wholesale-banner" id="iletisim">
-            <div class="wholesale-img">
-                <img src="toptan-koli.jpg" alt="Kayısı Dükkanı 5 kg Toptan İhracat Kolisi">
-            </div>
-            <div class="wholesale-content">
-                <h2>Toptan Satış & İhracat</h2>
-                <p>5 kg'lık özel baskılı kolilerimizde yurt içi ve yurt dışı toptan talepleriniz için hemen iletişime geçin. Akçadağ - Hartut kalitesiyle markanıza ve müşterilerinize en iyi ürünü sunun.</p>
-                <a href="mailto:info@kayisidukkani.com" class="btn-primary">info@kayisidukkani.com</a>
-            </div>
+      <!-- Küp Doğranmış Kayısı -->
+      <div class="card" data-product="Küp Doğranmış Kayısı (Diced)">
+        <div class="card-img">
+          <span class="tag">İhracat & Pastacılık</span>
+          <img src="gorseller/diced-kayisi.jpg" alt="Küp Doğranmış Doğal Kayısı">
         </div>
-    </section>
+        <div class="card-body">
+          <h3>Küp Doğranmış Doğal Kayısı</h3>
+          <p>Pastacılık, müsli ve endüstriyel üretime uygun pirinç unu kaplı doğal küp kayısı.</p>
+          <div class="size-label">Ambalaj:</div>
+          <div class="weights">
+            <button type="button" class="weight-btn active" data-size="12.5 kg">12.5 kg Koli</button>
+          </div>
+          <a href="#iletisim" class="btn-outline request-btn">Küp Kayısı (12.5 kg) İçin Ön Talep Bırak</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Alt Bilgi -->
-    <footer>
-        <p><strong>Kayısı Dükkanı</strong> — Akçadağ - Hartut / Malatya</p>
-        <p>© 2026 Kayısı Dükkanı. Tüm hakları saklıdır.</p>
-    </footer>
+  <!-- 2. REÇEL & SOS SERİSİ -->
+  <section class="section" id="recel">
+    <h2 class="section-title">Doğal Reçel & Gurme Sos Serisi</h2>
+    <p class="section-sub">Katkısız, geleneksel ev yapımı reçel çeşitlerimiz ve özel gurme sosumuz.</p>
+    <div class="grid">
+      <!-- Geleneksel Kayısı Reçeli -->
+      <div class="card" data-product="Geleneksel Kayısı Reçeli">
+        <div class="card-img">
+          <span class="tag">Çok Yakında</span>
+          <img src="gorseller/kayisi-receli.jpg" alt="Geleneksel Kayısı Reçeli">
+        </div>
+        <div class="card-body">
+          <h3>Geleneksel Kayısı Reçeli</h3>
+          <p>Tane kayısılı, ağır ateşte kaynatılmış ev yapımı geleneksel Malatya reçeli.</p>
+          <div class="size-label">Boyut Seçiniz:</div>
+          <div class="weights">
+            <button type="button" class="weight-btn" data-size="380 g">380 g</button>
+            <button type="button" class="weight-btn" data-size="750 g">750 g</button>
+            <button type="button" class="weight-btn active" data-size="1.5 kg">1.5 kg</button>
+            <button type="button" class="weight-btn" data-size="3 Litre">3 Litre</button>
+          </div>
+          <a href="#iletisim" class="btn-outline request-btn">Kayısı Reçeli (1.5 kg) İçin Ön Talep Bırak</a>
+        </div>
+      </div>
 
-</body>
-</html>
+      <!-- Reçel Üçlüsü -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Özel Çeşitler</span>
+          <img src="gorseller/recel-uclusu.jpg" alt="Özel Kayısı Reçelleri">
+        </div>
+        <div class="card-body">
+          <h3>Özel Kayısı Reçeli Çeşitleri</h3>
+          <p>Taze Kayısı, Gün Kurusu Reçeli ve Soyulmuş Beyaz Çekirdekli Geleneksel Reçel çeşitleri (400 g).</p>
+          <a href="#iletisim" class="btn-outline">Çeşitleri İncele & Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Mişmiş Sos -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Gurme Lezzet</span>
+          <img src="gorseller/mismis-sos.jpg" alt="Mişmiş Sos">
+        </div>
+        <div class="card-body">
+          <h3>Mişmiş Sos (Kayısı & Baharat)</h3>
+          <p>Et, salata ve peynirler için gün kurusu kayısı ve doğal sirkeli gurme sos (250 ml).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Doğal Kayısı Sirkesi -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Doğal Fermantasyon</span>
+          <img src="gorseller/kayisi-sirkesi.jpg" alt="Doğal Kayısı Sirkesi">
+        </div>
+        <div class="card-body">
+          <h3>Doğal Kayısı Sirkesi</h3>
+          <p>Canlı sirke anası ile dinlendirilmiş, katkısız ve filtresiz doğal sirke (500 ml).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GURME & ATİŞTIRMALIK -->
+  <section class="section" id="gurme">
+    <h2 class="section-title">Gurme & Hediyelik Koleksiyon</h2>
+    <p class="section-sub">Katma değerli gurme tatlar ve özel hediyelik serilerimiz.</p>
+    <div class="grid">
+      <!-- Mişmiş Granola -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">İlave Şekersiz</span>
+          <img src="gorseller/mismis-granola.jpg" alt="Mişmiş Granola">
+        </div>
+        <div class="card-body">
+          <h3>Mişmiş Granola</h3>
+          <p>Gün kurusu kayısı, fırınlanmış yulaf ve çıtır tatlı kayısı çekirdekli kahvaltılık (350 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Fındık Kreması -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Şekeri Kayısıdan</span>
+          <img src="gorseller/findik-kremasi.jpg" alt="Kayısılı Fındık Kreması">
+        </div>
+        <div class="card-body">
+          <h3>Fındık Kreması (Şekeri Kayısıdan)</h3>
+          <p>İlave şekersiz, doğal Malatya kayısısı ile tatlandırılmış kakaolu fındık kreması (300 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Malatya Kayısı Şekeri -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Geleneksel Tatlı</span>
+          <img src="gorseller/kayisi-sekeri.jpg" alt="Malatya Kayısı Şekeri">
+        </div>
+        <div class="card-body">
+          <h3>Malatya Kayısı Şekeri</h3>
+          <p>İçi tatlı çekirdek dolgulu, hafif şerbetli bütün kayısı tatlısı. Kavanoz & kutu.</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Mişmiş Lokması -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Prestij Kutu</span>
+          <img src="gorseller/mismis-lokmasi.jpg" alt="Mişmiş Lokması Gurme Kutu">
+        </div>
+        <div class="card-body">
+          <h3>Mişmiş Lokması Gurme Kutu</h3>
+          <p>Cevizli kayısı pestili, kayısı kömesi, muska pestil ve lokum çeşitleri (450 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Bitter Çikolatalı Kayısı -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Gurme Çikolata</span>
+          <img src="gorseller/cikolatali-kayisi.jpg" alt="Bitter Çikolatalı Kayısı">
+        </div>
+        <div class="card-body">
+          <h3>Bitter Çikolatalı Kayısı</h3>
+          <p>%70 kakaolu bitter çikolata kaplı, çekirdek dolgulu gün kurusu kayısı (350 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Kayısı Çekirdeği Kahvesi -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Kafeinsiz & Geleneksel</span>
+          <img src="gorseller/cekirdek-kahvesi.jpg" alt="Kayısı Çekirdeği Kahvesi">
+        </div>
+        <div class="card-body">
+          <h3>Kayısı Çekirdeği Kahvesi</h3>
+          <p>Özel kavrulmuş tatlı kayısı çekirdeği öğütmesi, kafeinsiz özel içecek (250 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BEBEK EK GIDA SERİSİ -->
+  <section class="section" id="ekgida">
+    <h2 class="section-title">Bebek Ek Gıda & Püre Serisi</h2>
+    <p class="section-sub">+6 Ay bebekler için doğal, katkısız ve ilave şekersiz besleyici ürünlerimiz.</p>
+    <div class="grid" style="max-width: 800px; margin: 0 auto;">
+      <!-- Bebek Ek Gıda Serisi -->
+      <div class="card" style="flex-direction: row; flex-wrap: wrap;">
+        <div class="card-img" style="flex: 1; min-width: 280px; height: auto; min-height: 240px;">
+          <span class="tag">+6 Ay Bebek</span>
+          <img src="gorseller/bebek-ek-gida.jpg" alt="Bebek Ek Gıda & Kayısı Püre Serisi">
+        </div>
+        <div class="card-body" style="flex: 1; min-width: 280px;">
+          <h3>Bebek Ek Gıda & Püre Serisi</h3>
+          <p>Doğal Bebek Kayısı Püresi (125 g), Yulaflı Bebek Kayısı Püresi (125 g) ve Kaşık Maması için Doğal Kayısı Unu / İrmiği (200 g).</p>
+          <div class="size-label">Ürün Seçiniz:</div>
+          <div class="weights">
+            <button type="button" class="weight-btn active" data-size="Doğal Püre (125 g)">Doğal Püre 125g</button>
+            <button type="button" class="weight-btn" data-size="Yulaflı Püre (125 g)">Yulaflı Püre 125g</button>
+            <button type="button" class="weight-btn" data-size="Kayısı Unu (200 g)">Kayısı Unu 200g</button>
+          </div>
+          <a href="#iletisim" class="btn-outline request-btn">Doğal Püre (125 g) İçin Ön Talep Bırak</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KOZMETİK & BAKIM -->
+  <section class="section" id="kozmetik">
+    <h2 class="section-title">Doğal Kozmetik & Bakım</h2>
+    <p class="section-sub">Kayısı çiçeği ve saf kayısı çekirdeği yağı ile hazırlanan kişisel bakım serimiz.</p>
+    <div class="grid">
+      <!-- Kolonya -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">80° Ferahlık</span>
+          <img src="gorseller/kayisi-kolonyasi.jpg" alt="Malatya Kayısı Kolonyası">
+        </div>
+        <div class="card-body">
+          <h3>Malatya Kayısı Kolonyası</h3>
+          <p>80° doğal kayısı çiçeği ve meyve özü. 200 ml cam şişe ve 50 ml cep boy.</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Çekirdek Yağı -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">%100 Saf Soğuk Sıkım</span>
+          <img src="gorseller/cekirdek-yagi.jpg" alt="Doğal Kayısı Çekirdeği Yağı">
+        </div>
+        <div class="card-body">
+          <h3>Doğal Kayısı Çekirdeği Yağı</h3>
+          <p>Cilt ve saç bakımı için soğuk sıkım, besleyici %100 saf doğal yağ (50 ml).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </div>
+
+      <!-- Doğal Sabun -->
+      <div class="card">
+        <div class="card-img">
+          <span class="tag">Geleneksel Soğuk Proses</span>
+          <img src="gorseller/kayisi-sabunu.jpg" alt="Doğal Kayısı Sabunu">
+        </div>
+        <div class="card-body">
+          <h3>Doğal Kayısı Sabunu</h3>
+          <p>Kayısı çekirdeği yağı ve doğal özlerle el yapımı geleneksel sabun (100 g).</p>
+          <a href="#iletisim" class="btn-outline">Ön Talep Bırak</a>
+        </div>
+      </d
